@@ -64,23 +64,23 @@
   /* ---------- A: the story, one line per screen ---------- */
   .story .line{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:center;}
   .story .line.first{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;}
-  .stage{height:220vh;position:relative;}
-  .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:grid;align-items:center;}
-  .step{grid-area:1/1;}
-  .step .say{font-size:clamp(40px,7.2vw,96px);max-width:14ch;font-weight:800;letter-spacing:-0.04em;line-height:1.02;}
-  .step .say.small{font-size:clamp(32px,5vw,64px);max-width:20ch;color:var(--text-2);font-weight:700;}
-  .step .say.small b{color:var(--text);}
-  .step .say.small + .say.small{margin-top:8px;}
-  .step .soft{color:var(--text-3);}
-  .js .step{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;}
-  .js .step.on{opacity:1;transform:none;}
-  .js .step > *{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
-  .js .step.on > *{opacity:1;transform:none;}
-  .js .step.on > *:nth-child(2){transition-delay:.12s;}
-  .js .step.on > *:nth-child(3){transition-delay:.24s;}
-  html:not(.js) .stage{height:auto;padding:80px 0;}
-  html:not(.js) .pin{position:static;height:auto;gap:48px;}
-  html:not(.js) .step{grid-area:auto;}
+  .stage{position:relative;height:400vh;}
+  .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;}
+  .tele{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .tl{display:none;max-width:none;}
+  .tl.now{display:block;font-weight:800;letter-spacing:-0.04em;line-height:1.05;font-size:clamp(34px,5.4vw,76px);max-width:16ch;animation:rise .5s ease both;}
+  .tl.p1,.tl.p2,.tl.p3{display:block;font-weight:500;font-size:clamp(17px,1.8vw,24px);color:var(--text-2);}
+  .tl.p1{opacity:.8;} .tl.p2{opacity:.45;} .tl.p3{opacity:.22;}
+  @keyframes rise{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+  .cue{margin-top:44px;background:none;border:0;color:var(--text-3);font:500 14px 'DM Sans',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .cue span{width:3px;height:44px;border-radius:2px;background:var(--green);}
+  .cue:hover{color:var(--text);}
+  html:not(.js) .stage{height:auto;}
+  html:not(.js) .pin{position:static;height:auto;padding:100px 24px;}
+  html:not(.js) .tl{display:block;font-size:clamp(28px,4vw,52px);font-weight:800;}
+  /* header: see-through over the opening screens, solid after */
+  .top{transition:background .3s,border-color .3s;}
+  .top.clear{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;}
   /* screen 1, right side: the drip landing in still water */
   .pool{position:relative;aspect-ratio:1;width:100%;max-width:460px;justify-self:end;display:grid;place-items:center;}
   .pool::before,.pool::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(61,232,255,.14);}
@@ -166,14 +166,10 @@
   .states li:nth-child(2),.states li:nth-child(3){border-color:var(--drip);}
   .states li:nth-child(4){border-color:var(--green);}
 
-  .t-shots{display:flex;flex-direction:column;padding-bottom:0;}
-  .t-shots h3{font-size:clamp(32px,3.6vw,48px);max-width:14ch;}
-  .t-shots .fan{flex:1;display:flex;justify-content:center;align-items:flex-start;margin:26px -8px 0;min-height:280px;}
-  .t-shots .fan img{width:31%;border-radius:18px;border:1px solid var(--line-2);aspect-ratio:9/16;object-fit:cover;margin:0 -4.5% -40px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);}
-  .t-shots .fan img:nth-child(1){transform:rotate(-8deg) translateY(34px);}
-  .t-shots .fan img:nth-child(2){transform:rotate(-3deg) translateY(6px);z-index:1;}
-  .t-shots .fan img:nth-child(3){transform:rotate(3deg) translateY(6px);z-index:2;}
-  .t-shots .fan img:nth-child(4){transform:rotate(8deg) translateY(34px);}
+  .t-shots{display:grid;grid-template-columns:minmax(220px,.75fr) 2.25fr;gap:36px;align-items:center;padding:32px;}
+  .t-shots h3{font-size:clamp(30px,3.2vw,44px);max-width:12ch;}
+  .t-shots .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .t-shots .fan img{width:100%;border-radius:18px;border:1px solid var(--line-2);aspect-ratio:9/16;object-fit:cover;}
   .tile .big-quote{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--text);max-width:none;}
   .t-you{display:flex;align-items:center;}
   .t-you .big-quote{font-size:clamp(30px,3.3vw,46px);line-height:1.12;letter-spacing:-0.03em;}
@@ -221,19 +217,20 @@
     .pool{max-width:300px;justify-self:center;}
     .phone-wrap{justify-self:center;}
     .bento{grid-template-columns:1fr 1fr;}
+    .t-shots{grid-template-columns:1fr;}
     .faq-grid{grid-template-columns:1fr;gap:32px;}
   }
   @media(max-width:640px){
     .wrap{padding:0 20px;}
     .story .line{min-height:calc(100svh - 64px);}
-    .pin{top:64px;height:calc(100svh - 64px);}
-    .stage{height:200svh;}
+
     .story .line.first{grid-template-columns:1fr;}
     .pool{max-width:240px;justify-self:center;order:-1;}
     .bento{grid-template-columns:1fr;}
     .w2,.h2,.w4{grid-column:auto;grid-row:auto;}
     .states{grid-template-columns:1fr 1fr;}
-    .t-shots .fan{min-height:200px;}
+    .t-shots{grid-template-columns:1fr;padding:24px;}
+    .t-shots .fan{grid-template-columns:1fr 1fr;}
     .top .btn{display:none;}
     .m-cta{display:flex;}
     footer{padding-bottom:100px;}
@@ -410,15 +407,14 @@
 
   <!-- the story lines: the screen stays put and the line changes as you scroll -->
   <section class="stage" id="stage" aria-label="Why reminders don't work">
-    <div class="pin wrap">
-      <div class="step on" data-step="0">
-        <p class="say small">I have the bottle.</p>
-        <p class="say small">I set the reminders.</p>
-        <p class="say small"><b>I tell myself I’ll drink in a bit.</b></p>
+    <div class="pin">
+      <div class="tele" aria-live="polite">
+        <p class="tl now">I have the bottle.</p>
+        <p class="tl">I set the reminders.</p>
+        <p class="tl">I tell myself I’ll drink in a bit.</p>
+        <p class="tl">And then “in a bit” passes silently.</p>
       </div>
-      <div class="step" data-step="1">
-        <p class="say">And then “in a bit” passes <span class="soft">silently.</span></p>
-      </div>
+      <button class="cue" type="button" id="cue"><span></span>scroll</button>
     </div>
   </section>
 
@@ -459,17 +455,6 @@
   <section class="bento-sec" id="more">
     <div class="wrap bento">
 
-      <div class="tile w2 h2 t-shots">
-        <h3>Set it once. Drink when it asks.</h3>
-        <p>Pick your hours and how often. It repeats every day, and the sound stops the moment the camera sees you drink.</p>
-        <div class="fan">
-          <img src="images/first-open.webp" alt="GulpLock welcome screen shown the first time the app opens" width="540" height="960" loading="lazy" decoding="async">
-          <img src="images/scheduled.webp" alt="GulpLock setup: start time, end time and time between sounds" width="540" height="960" loading="lazy" decoding="async">
-          <img src="images/sounding.webp" alt="GulpLock alarm screen saying Time to drink, with a Verify button" width="540" height="960" loading="lazy" decoding="async">
-          <img src="images/verifying.webp" alt="Photo saved on the phone after a drinking check" width="540" height="960" loading="lazy" decoding="async">
-        </div>
-      </div>
-
       <div class="tile outline">
         <h3>Not a lockout.</h3>
         <p>Messages and apps keep working. Home or Back always gets you out.</p>
@@ -488,6 +473,19 @@
           <li><b>Verifying</b>A few seconds of drinking</li>
           <li><b>Quiet again</b>Count goes up</li>
         </ol>
+      </div>
+
+      <div class="tile w4 t-shots">
+        <div class="shots-text">
+          <h3>Set it once. Drink when it asks.</h3>
+          <p>Pick your hours and how often. It repeats every day, and the sound stops the moment the camera sees you drink.</p>
+        </div>
+        <div class="fan">
+          <img src="images/first-open.webp" alt="GulpLock welcome screen shown the first time the app opens" width="540" height="960" loading="lazy" decoding="async">
+          <img src="images/scheduled.webp" alt="GulpLock setup: start time, end time and time between sounds" width="540" height="960" loading="lazy" decoding="async">
+          <img src="images/sounding.webp" alt="GulpLock alarm screen saying Time to drink, with a Verify button" width="540" height="960" loading="lazy" decoding="async">
+          <img src="images/verifying.webp" alt="Photo saved on the phone after a drinking check" width="540" height="960" loading="lazy" decoding="async">
+        </div>
       </div>
 
       <div class="tile w2 t-you">
@@ -575,29 +573,57 @@
 </div>
 
 <script>
-  // Stage: the screen stays pinned; scrolling swaps the line (no empty screens in between).
-  const stage = document.getElementById('stage'), steps = [...stage.querySelectorAll('.step')];
-  function pickStep() {
-    const r = stage.getBoundingClientRect(), span = stage.offsetHeight - window.innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
-    const i = Math.min(steps.length - 1, Math.floor(p * steps.length));
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  // Stage: one line per step. Scroll, swipe, arrow keys or the cue all move exactly one step.
+  const mCta = document.getElementById('mCta');
+  const stage = document.getElementById('stage'), lines = [...stage.querySelectorAll('.tl')];
+  const demo = document.getElementById('how'), topBar = document.querySelector('.top');
+  const N = lines.length, smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const vh = () => window.innerHeight, sTop = () => stage.offsetTop, sEnd = () => sTop() + (N - 1) * vh();
+  let locked = false;
+  function show(i) {
+    lines.forEach((l, k) => { l.className = 'tl' + (k === i ? ' now' : k === i - 1 ? ' p1' : k === i - 2 ? ' p2' : k === i - 3 ? ' p3' : ''); });
   }
-  addEventListener('scroll', pickStep, { passive: true }); addEventListener('resize', pickStep); pickStep();
+  function current() { return Math.max(0, Math.min(N - 1, Math.round((scrollY - sTop()) / vh()))); }
+  function onScroll() {
+    show(current());
+    topBar.classList.toggle('clear', scrollY < sEnd() + 10);
+    const showBar = scrollY > sEnd() + 10;
+    mCta.classList.toggle('show', showBar); mCta.setAttribute('aria-hidden', String(!showBar)); mCta.querySelector('a').tabIndex = showBar ? 0 : -1;
+  }
+  function go(y) { locked = true; scrollTo({ top: y, behavior: smooth }); setTimeout(() => locked = false, 750); }
+  // Where one step down / up lands, or null to let the page scroll normally.
+  function target(dir) {
+    const y = scrollY;
+    if (y < sTop() - 4) return dir > 0 ? sTop() : null;                  // first screen -> story
+    if (y > sEnd() + 4) return null;                                       // past the story: normal page
+    const i = current();
+    if (dir > 0) return i < N - 1 ? sTop() + (i + 1) * vh() : demo.offsetTop - 64;
+    return i > 0 ? sTop() + (i - 1) * vh() : 0;
+  }
+  addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) < 4) return;
+    const t = target(Math.sign(e.deltaY)); if (t === null) return;
+    e.preventDefault(); if (!locked) go(t);
+  }, { passive: false });
+  let ty = null;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => { if (ty !== null && target(ty - e.touches[0].clientY > 0 ? 1 : -1) !== null) e.preventDefault(); }, { passive: false });
+  addEventListener('touchend', e => {
+    if (ty === null) return; const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (Math.abs(dy) < 30) return; const t = target(Math.sign(dy)); if (t !== null && !locked) go(t);
+  });
+  addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!d) return;
+    const t = target(d); if (t === null) return; e.preventDefault(); if (!locked) go(t);
+  });
+  document.getElementById('cue').addEventListener('click', () => { const t = target(1); if (t !== null) go(t); });
+  document.querySelector('.story .next').addEventListener('click', e => { e.preventDefault(); go(sTop()); });
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   // Story: the first screen rises in.
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
     { threshold: 0.45 });
   document.querySelectorAll('.story .line').forEach(l => io.observe(l));
-
-  // Mobile download bar: shows once the first screen is out of view.
-  const mCta = document.getElementById('mCta');
-  new IntersectionObserver(([e]) => {
-    const show = !e.isIntersecting;
-    mCta.classList.toggle('show', show);
-    mCta.setAttribute('aria-hidden', String(!show));
-    mCta.querySelector('a').tabIndex = show ? 0 : -1;
-  }, { threshold: 0 }).observe(document.querySelector('.story .line'));
 
   // ---------- Demo: Sounding -> Verifying -> Quiet again ----------
   const $ = id => document.getElementById(id);
