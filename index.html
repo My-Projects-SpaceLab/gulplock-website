@@ -7,7 +7,7 @@
 <meta name="description" content="GulpLock is a free drink-water alarm for Android. A soft water-drop sound keeps going until your front camera sees you drink. No account, nothing uploaded.">
 <link rel="canonical" href="https://my-projects-spacelab.github.io/gulplock-website/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0D0D0D">
+<meta name="theme-color" content="#09090B">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GulpLock">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://my-projects-spacelab.github.io/gulplock-website/images/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GulpLock, the drink-water alarm you can't swipe away. Free on Android.">
+<meta property="og:image:alt" content="GulpLock — the drink-water alarm you can't swipe away. Free on Android.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GulpLock: the drink-water alarm you can't swipe away">
 <meta name="twitter:description" content="GulpLock is a free drink-water alarm for Android. A soft water-drop sound keeps going until your front camera sees you drink. No account, nothing uploaded.">
@@ -26,167 +26,280 @@
 <link rel="apple-touch-icon" href="images/app_icon_512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0D0D0D; --surface:#161616; --surface-2:#222222;
-    --green:#00E676; --on-green:#04210F;
+    --bg:#09090B;
+    --surface:#121214;
+    --surface-2:#18181B;
+    --line:rgba(255,255,255,0.09);
+    --line-strong:rgba(255,255,255,0.18);
+    --green:#34F08F;
+    --green-dim:rgba(52,240,143,0.15);
     --drip:#3DE8FF;
-    --text:#FFFFFF; --text-2:#B4B4B4; --text-3:#8A8A8A;
-    --line:rgba(255,255,255,0.09); --line-2:rgba(255,255,255,0.18);
+    --red:#FF6B6B;
+    --red-dim:rgba(255,107,107,0.15);
+    --text:#FAFAFA;
+    --text-2:#C4C4CE;
+    --text-3:#8E8E9B;
+    --fs-eyebrow:11px;
+    --fs-body:15.5px;
+    --fs-lead:clamp(17px,1.9vw,19px);
+    --fs-h3:20px;
+    --fs-h2:clamp(28px,3.6vw,40px);
+    --fs-h1:clamp(36px,5.8vw,64px);
   }
+
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:80px;}
-  body{background:var(--bg);color:var(--text);font:17px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-  a{color:inherit;}
-  img{display:block;max-width:100%;height:auto;}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:var(--fs-body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.025em;
+    font-weight:600;
+    line-height:1.14;
+  }
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--green);color:#062b17;}
   :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
-  h1,h2,h3{font-weight:800;letter-spacing:-0.04em;line-height:1.03;}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:15px;
-       background:var(--green);color:var(--on-green);padding:13px 22px;border-radius:13px;border:0;cursor:pointer;
-       transition:transform .15s ease,box-shadow .2s;box-shadow:0 10px 28px -12px rgba(0,230,118,.55);}
-  .btn:hover{transform:translateY(-1px);}
-  .btn.ghost{background:transparent;color:var(--text);box-shadow:none;border:1px solid var(--line-2);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
 
-  /* ---------- Top bar (solid, clean, predictable) ---------- */
-  .top{position:sticky;top:0;z-index:40;background:rgba(13,13,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-  .brand img{width:30px;height:30px;border-radius:8px;}
-  .nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--text-2);}
-  .nav-links a{text-decoration:none;}
+  body::before{
+    content:'';
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(ellipse 70% 45% at 85% -5%, rgba(61,232,255,0.09), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 5% 95%, rgba(52,240,143,0.07), transparent 50%);
+  }
+
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(9,9,11,0.86);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1040px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.02em;}
+  .brand-logo{width:28px;height:28px;border-radius:8px;display:block;}
+  .nav-links{display:flex;gap:24px;font-size:13px;color:var(--text-2);}
   .nav-links a:hover{color:var(--text);}
-  .top .btn{padding:9px 16px;font-size:14px;box-shadow:none;}
+  .nav-cta{
+    font-size:12px;font-family:'JetBrains Mono',monospace;
+    border:1px solid var(--line-strong);padding:9px 16px;border-radius:100px;
+    color:var(--text);transition:border-color .2s,color .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--green);color:var(--green);}
+  @media(max-width:760px){.nav-links{display:none;}}
 
-  /* ---------- Hero + Interactive Demo Above the Fold ---------- */
-  .hero{padding:52px 0 72px;}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;margin-bottom:20px;}
-  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--drip);}
-  .hero h1{font-size:clamp(40px,6vw,74px);max-width:13ch;}
-  .hero h1 .soft{color:var(--text-3);}
-  .hero .intro{margin-top:20px;font-size:18px;color:var(--text-2);max-width:46ch;}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center;}
-  .trust-strip{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:28px;font-size:13px;color:var(--text-3);}
-  .trust-strip span::before{content:"• ";color:var(--green);}
+  .hero{padding:88px 0 76px;position:relative;z-index:1;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:var(--fs-eyebrow);letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--green);margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';width:6px;height:6px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 12px var(--green);
+    animation:pulse 1.8s infinite ease-in-out;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
 
-  /* Strip story (compact, no scroll hijacking) */
-  .story-strip{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .story-step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;}
-  .story-step b{display:block;font-size:12px;color:var(--drip);letter-spacing:.02em;margin-bottom:4px;}
-  .story-step p{font-size:14px;color:var(--text-2);line-height:1.4;}
+  .hero h1{font-size:var(--fs-h1);margin-bottom:8px;max-width:540px;text-wrap:balance;}
+  .hero h1 .line2{display:block;color:var(--text-2);font-weight:500;}
+  .hero-lead{margin-top:24px;font-size:var(--fs-lead);color:var(--text-2);max-width:440px;line-height:1.7;}
+  .hero-lead .moment{color:var(--text);font-weight:600;}
+  .hero-body{margin-top:18px;font-size:var(--fs-body);color:var(--text-2);max-width:440px;line-height:1.7;}
+  .hero-body strong{color:var(--text);font-weight:600;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--green);color:#062b17;
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+    padding:13px 22px;border-radius:12px;border:0;cursor:pointer;
+    transition:transform .15s ease,box-shadow .2s;
+    box-shadow:0 8px 28px rgba(52,240,143,0.22);
+  }
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(52,240,143,0.32);}
+  .btn-primary:disabled{opacity:.65;cursor:default;}
+  .btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line-strong);color:var(--text);background:transparent;
+    font-size:14px;font-weight:500;padding:13px 20px;border-radius:12px;cursor:pointer;
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--drip);}
+  .btn-ghost[aria-pressed="true"]{border-color:var(--drip);color:var(--drip);}
 
-  /* Phone Demo */
-  .phone-wrap{display:grid;justify-items:center;gap:14px;}
-  .phone{width:274px;height:552px;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2B2B2B,#141414);
-         border:1px solid var(--line-2);box-shadow:0 36px 80px -36px rgba(0,0,0,.95);}
-  .screen{position:relative;height:100%;border-radius:33px;background:#090909;overflow:hidden;
-          display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px 22px;}
-  .screen::before{content:'';position:absolute;top:12px;left:50%;width:72px;height:20px;margin-left:-36px;border-radius:11px;background:#000;}
-  .s-label{font-size:12px;font-weight:700;color:var(--text-3);}
-  .s-time{font-size:44px;font-weight:800;letter-spacing:-0.03em;color:var(--drip);margin:6px 0 2px;font-variant-numeric:tabular-nums;}
-  .s-sub{font-size:13px;color:#8ee9f6;min-height:20px;}
-  .well{position:relative;width:126px;height:126px;margin:26px 0 22px;display:grid;place-items:center;}
-  .well .rip{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(61,232,255,.5);opacity:0;}
-  .playing .well .rip{animation:rip 2.4s ease-out infinite;}
-  .playing .well .rip:nth-child(2){animation-delay:.8s;}
-  .playing .well .rip:nth-child(3){animation-delay:1.6s;}
-  @keyframes rip{0%{transform:scale(.3);opacity:.9;}100%{transform:scale(1.05);opacity:0;}}
-  .well svg{position:absolute;inset:0;transform:rotate(-90deg);}
-  .well circle{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-dasharray:390;stroke-dashoffset:390;}
-  .verifying .well circle{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0;}
-  .core{width:16px;height:16px;border-radius:50%;background:var(--drip);box-shadow:0 0 18px var(--drip);transition:all .35s ease;}
-  .done .core{width:50px;height:50px;background:var(--green);box-shadow:0 0 36px var(--green);}
-  .done .s-time{color:var(--green);}
-  .done .s-sub{color:#9dfcc9;}
-  .s-hint{font-size:13px;color:var(--text-3);max-width:22ch;}
-  .s-count{margin-top:auto;font-size:12px;color:var(--text-3);}
-  .s-count b{color:var(--text);font-size:16px;}
+  .phone-stage{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .phone{
+    width:248px;aspect-ratio:9/19;
+    background:linear-gradient(165deg,#242429 0%,var(--surface-2) 45%,#101012 100%);
+    border:1.5px solid var(--line-strong);border-radius:36px;position:relative;
+    box-shadow:0 40px 80px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:72px;height:20px;background:#000;border-radius:11px;z-index:2;}
+  .phone-screen{
+    height:100%;padding:40px 18px 22px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    border-radius:34px;overflow:hidden;position:relative;
+    background:linear-gradient(180deg,#0f0f14 0%,#09090b 100%);
+  }
+  .phone-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;}
+  .phone-time{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:600;color:var(--drip);font-variant-numeric:tabular-nums;margin-bottom:6px;text-shadow:0 0 24px rgba(61,232,255,0.28);}
+  .phone-screen.done .phone-time{color:var(--green);text-shadow:0 0 24px rgba(52,240,143,0.3);}
+  .phone-status{font-size:12px;color:#9ef2ff;margin-bottom:22px;min-height:18px;}
+  .phone-screen.done .phone-status{color:#9dfcc9;}
+  .drop-visual{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(61,232,255,0.45);display:grid;place-items:center;position:relative;margin-bottom:20px;}
+  .drop-visual::before,.drop-visual::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(61,232,255,0.2);animation:ripple 2.4s ease-out infinite;}
+  .drop-visual::before{inset:-8px;}
+  .drop-visual::after{inset:-18px;animation-delay:0.8s;}
+  .phone-screen.done .drop-visual{border-color:rgba(52,240,143,0.55);}
+  .phone-screen.done .drop-visual::before,.phone-screen.done .drop-visual::after{display:none;}
+  @keyframes ripple{0%{transform:scale(0.86);opacity:0.6;}100%{transform:scale(1.32);opacity:0;}}
+  .drop-core{width:11px;height:11px;border-radius:50%;background:var(--drip);box-shadow:0 0 14px var(--drip);transition:all .3s ease;}
+  .phone-screen.done .drop-core{width:34px;height:34px;background:var(--green);box-shadow:0 0 28px var(--green);}
+  .phone-hint{font-size:11.5px;color:var(--text-3);max-width:170px;line-height:1.45;}
+  .phone-count{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);}
+  .phone-count b{color:var(--text);font-size:13px;}
+  .phone-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
   .flash{position:absolute;inset:0;background:var(--green);opacity:0;pointer-events:none;}
-  .flash.on{animation:flash .7s ease-out;}
-  @keyframes flash{0%{opacity:.8;}100%{opacity:0;}}
-  .controls{display:flex;gap:10px;}
-  .controls .btn{min-width:144px;}
-  .controls .btn:disabled{opacity:.55;cursor:default;transform:none;}
-  .sound{background:var(--surface);border:1px solid var(--line-2);color:var(--text-2);border-radius:13px;padding:0 15px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;}
-  .sound[aria-pressed="true"]{border-color:var(--drip);color:var(--drip);}
-  .demo-note{font-size:12px;color:var(--text-3);}
+  .flash.on{animation:flash .65s ease-out;}
+  @keyframes flash{0%{opacity:.55;}100%{opacity:0;}}
 
-  /* ---------- App Screens + Flow (Moved up for immediate proof) ---------- */
-  .sec{padding:72px 0;border-top:1px solid var(--line);}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px;}
-  .sec-head h2{font-size:clamp(30px,4.2vw,48px);max-width:16ch;}
-  .sec-head p{color:var(--text-2);max-width:44ch;}
-  .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-  .shot{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;}
-  .shot img{width:100%;border-radius:14px;aspect-ratio:9/16;object-fit:cover;}
-  .shot figcaption{padding:10px 4px 2px;font-size:13px;color:var(--text-2);}
-  .shot figcaption b{display:block;color:var(--text);font-size:14px;}
-
-  /* ---------- Bento & Pricing ---------- */
-  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .tile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;}
-  .tile h3{font-size:22px;margin-bottom:8px;}
-  .tile p{color:var(--text-2);font-size:15px;}
-  .w2{grid-column:span 2;} .w4{grid-column:1/-1;}
-  .tile.green{background:var(--green);color:var(--on-green);border-color:transparent;}
-  .tile.green p,.tile.green li{color:#0B3B20;}
-  .price-big{font-size:52px;font-weight:800;letter-spacing:-0.04em;line-height:1;margin:8px 0 12px;}
-  .prices{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
-  .prices span{background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--text-2);}
-  .prices b{display:block;font-size:20px;color:var(--text);}
-  .tile ul{list-style:none;margin-top:12px;}
-  .tile li{padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--text-2);}
-  .tile.green li{border-top-color:rgba(4,33,15,.16);}
-  .big-quote{font-size:clamp(22px,2.5vw,30px);font-weight:700;letter-spacing:-0.02em;line-height:1.2;}
-  .who{margin-top:10px;font-size:13px;color:var(--text-3);}
-  .fine{font-size:12px;color:var(--text-3);margin-top:10px;}
-
-  /* ---------- FAQ ---------- */
-  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start;}
-  .faq-grid h2{font-size:clamp(30px,4vw,46px);max-width:12ch;}
-  .faq details{border-top:1px solid var(--line);}
-  .faq details:last-child{border-bottom:1px solid var(--line);}
-  .faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;position:relative;font-weight:700;font-size:17px;}
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary::after{content:'';position:absolute;right:6px;top:24px;width:9px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s;}
-  .faq details[open] summary::after{transform:rotate(225deg);top:28px;}
-  .faq details p{padding:0 0 18px;color:var(--text-2);font-size:15px;}
-
-  /* ---------- Compact Closing CTA ---------- */
-  .end{padding:76px 0;border-top:1px solid var(--line);}
-  .end-box{background:var(--surface);border:1px solid var(--line-2);border-radius:28px;padding:48px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
-  .end-box h2{font-size:clamp(30px,4.5vw,52px);max-width:16ch;}
-  .end-box p{color:var(--text-2);margin-top:8px;}
-
-  footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px;color:var(--text-3);}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
-  footer nav{display:flex;gap:22px;}
-  footer a{text-decoration:none;}
-  footer a:hover{color:var(--text);}
-
-  .m-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;
-         background:rgba(22,22,22,.96);backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:16px;padding:10px 10px 10px 16px;}
-  .m-cta .btn{padding:10px 16px;font-size:14px;box-shadow:none;}
-
-  @media(max-width:960px){
-    .hero-grid,.faq-grid{grid-template-columns:1fr;}
-    .fan,.story-strip,.bento{grid-template-columns:1fr 1fr;}
-    .nav-links{display:none;}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .phone-stage{order:-1;}
   }
-  @media(max-width:640px){
-    .fan,.story-strip,.bento{grid-template-columns:1fr;}
-    .w2,.w4{grid-column:auto;}
-    .top .btn{display:none;}
-    .m-cta{display:flex;}
-    footer{padding-bottom:88px;}
-  }
+
+  section{padding:84px 0;border-top:1px solid var(--line);position:relative;z-index:1;}
+  .sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:var(--fs-eyebrow);letter-spacing:0.11em;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:block;}
+  .sec-head{max-width:640px;margin-bottom:36px;}
+  .sec-head h2{font-size:var(--fs-h2);margin-bottom:12px;text-wrap:balance;}
+  .sec-head p{color:var(--text-2);font-size:var(--fs-body);max-width:520px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  .clarify-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:720px){.clarify-grid{grid-template-columns:1fr;}}
+  .clarify-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .clarify-card .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 11px;border-radius:100px;display:inline-block;margin-bottom:14px;}
+  .clarify-card.no .tag{background:var(--red-dim);color:#ffa4a4;}
+  .clarify-card.yes .tag{background:var(--green-dim);color:var(--green);}
+  .clarify-card h3{font-size:var(--fs-h3);margin-bottom:10px;}
+  .clarify-card p{color:var(--text-2);line-height:1.65;}
+
+  .first-open{text-align:center;max-width:480px;margin:0 auto;}
+  .first-open .sec-head{margin:0 auto 24px;}
+  .first-open .sec-head p{margin:0 auto;}
+  .img-card{border-radius:20px;overflow:hidden;border:1px solid var(--line-strong);background:var(--surface);box-shadow:0 24px 48px rgba(0,0,0,0.45);}
+  .img-card.center{max-width:290px;margin:0 auto;}
+
+  .honesty{max-width:580px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px 30px;}
+  .honesty p{color:var(--text-2);line-height:1.75;margin-bottom:12px;}
+  .honesty p:last-child{margin-bottom:0;}
+  .honesty strong{color:var(--text);}
+  .honesty .win{color:var(--green);font-weight:600;}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:900px){.flow{grid-template-columns:1fr 1fr;}}
+  @media(max-width:520px){.flow{grid-template-columns:1fr;}}
+  .flow-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px;}
+  .flow-step .num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-3);margin-bottom:8px;}
+  .flow-step h4{font-size:16px;margin-bottom:6px;}
+  .flow-step p{color:var(--text-2);font-size:13.5px;line-height:1.55;}
+
+  .shots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;}
+  @media(max-width:720px){.shots-grid{grid-template-columns:1fr;max-width:300px;margin:28px auto 0;}}
+  .shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);background:var(--surface);}
+  .shot img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;}
+  .ph-tag{position:absolute;left:10px;bottom:10px;background:rgba(9,9,11,0.85);border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);}
+
+  .cap-stack{max-width:580px;margin:0 auto 28px;}
+  .cap-line{font-size:var(--fs-lead);color:var(--text-2);line-height:1.7;margin-bottom:16px;}
+  .cap-line strong{color:var(--text);}
+  .payoff{max-width:640px;margin:0 auto 28px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:clamp(17px,2.1vw,22px);font-weight:600;color:var(--text-2);}
+  .payoff strong{color:var(--text);}
+  .no-list{max-width:480px;margin:0 auto;display:grid;gap:10px;}
+  .no-list li{list-style:none;color:var(--text-2);display:flex;gap:10px;}
+  .no-list li::before{content:'—';color:var(--text-3);font-family:'JetBrains Mono',monospace;}
+  .close-line{text-align:center;margin-top:28px;font-size:var(--fs-lead);color:var(--text);font-weight:600;}
+
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;}
+  @media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto;}}
+  .price-card{border:1px solid var(--line);border-radius:16px;padding:22px 20px;background:var(--surface);}
+  .price-card.featured{border-color:rgba(52,240,143,0.45);background:linear-gradient(180deg,rgba(52,240,143,0.08),transparent 42%),var(--surface);}
+  .price-card .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+  .price-card h3{font-size:17px;margin-bottom:2px;}
+  .price-card .sub{font-size:12px;color:var(--text-3);margin-bottom:10px;}
+  .price-card .strike{font-size:12px;color:var(--text-3);text-decoration:line-through;}
+  .price-card .amount{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;line-height:1.15;}
+  .price-card .amount .unit{font-size:13px;font-weight:500;color:var(--text-2);}
+  .price-card .save{display:inline-block;background:var(--green-dim);color:var(--green);font-size:10px;font-weight:600;padding:3px 8px;border-radius:5px;margin:4px 0 2px;}
+  .price-card .permo{font-size:12px;color:var(--text-3);margin-bottom:14px;}
+  .price-card ul{list-style:none;}
+  .price-card li{padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);display:flex;gap:8px;}
+  .price-card li:first-child{border-top:none;padding-top:0;}
+  .price-card li .mark{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:12px;}
+  .price-monthly-note{text-align:center;margin-top:20px;font-size:13px;color:var(--text-3);}
+  .price-monthly-note span{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);}
+  .price-local{text-align:center;margin-top:8px;font-size:12px;color:var(--text-3);}
+
+  .faq{max-width:680px;}
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{background:none;border:0;color:inherit;font:inherit;width:100%;text-align:left;padding:20px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:16px;font-weight:500;gap:16px;}
+  .faq-q .plus{font-family:'JetBrains Mono',monospace;color:var(--text-2);transition:transform .25s ease;font-size:18px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  .faq-item.open .faq-a{grid-template-rows:1fr;}
+  .faq-a > div{overflow:hidden;color:var(--text-2);line-height:1.7;}
+  .faq-item.open .faq-a > div{padding-bottom:18px;}
+
+  .response{max-width:600px;margin:0 auto;border-left:2px solid var(--green);padding:2px 0 2px 26px;}
+  .response p{font-size:17px;color:var(--text);line-height:1.7;}
+  .response .who{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-3);}
+
+  footer{border-top:1px solid var(--line);padding:68px 0 36px;position:relative;z-index:1;}
+  .final-cta{text-align:center;margin-bottom:60px;}
+  .final-cta h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px;text-wrap:balance;}
+  .final-cta p{color:var(--text-2);margin-bottom:26px;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-3);}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a:hover{color:var(--text-2);}
+
+  .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .trust span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:100px;}
+
+  .m-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(18,18,20,0.94);backdrop-filter:blur(14px);border:1px solid var(--line-strong);border-radius:16px;padding:10px 10px 10px 14px;transform:translateY(130%);transition:transform .3s ease;}
+  .m-cta.show{transform:translateY(0);}
+  .m-cta .m-brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;}
+  .m-cta .m-brand small{display:block;font-family:'DM Sans',sans-serif;font-weight:400;font-size:11px;color:var(--text-3);}
+  .m-cta .btn-primary{padding:10px 16px;font-size:12px;box-shadow:none;}
+  @media(max-width:760px){.m-cta{display:flex;} footer{padding-bottom:96px;}}
+
   @media(prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important;}
-    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;}
   }
 </style>
 <script type="application/ld+json">
@@ -210,8 +323,17 @@
    "url": "https://my-projects-spacelab.github.io/gulplock-website/",
    "installUrl": "https://play.google.com/store/apps/details?id=com.gulplock",
    "image": "https://my-projects-spacelab.github.io/gulplock-website/images/app_icon_512.png",
-   "offers": {"@type": "Offer","price": "0","priceCurrency": "USD"},
-   "publisher": {"@type": "Organization","name": "GulpLock","email": "support.gulplock@gmail.com"}
+   "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "0",
+    "highPrice": "19.99"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "GulpLock",
+    "email": "support.gulplock@gmail.com"
+   }
   }
  ]
 }
@@ -219,254 +341,468 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a href="./" class="brand"><img src="images/app_icon_512.png" alt="" width="30" height="30">GulpLock</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#how">Demo</a>
-      <a href="#screens">Screens</a>
+<nav>
+  <div class="nav-inner">
+    <a href="./" class="brand" aria-label="GulpLock home">
+      <img class="brand-logo" src="images/app_icon_512.png" alt="GulpLock logo" width="28" height="28">
+      <span>GulpLock</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#clarify">What it is</a>
+      <a href="#why">Why it exists</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav">Get GulpLock</a>
+    </div>
+    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dnav">Get GulpLock</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Drink-water alarm for Android</div>
+      <h1>You’ve been meaning to drink more water.<span class="line2">For years.</span></h1>
+
+      <p class="hero-lead">
+        I have the bottle.<br>
+        I set the reminders.<br>
+        I tell myself I’ll drink in a bit.<br><br>
+        And then <span class="moment">“in a bit”</span> passes silently.
+      </p>
+
+      <p class="hero-body">
+        <strong>GulpLock is for that moment.</strong><br>
+        It stays with you until you finally take the drink you meant to take.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero" class="btn-primary">Get GulpLock — Free</a>
+        <a href="#how" class="btn-ghost">See how it works</a>
+      </div>
+      <div class="trust" aria-label="At a glance">
+        <span>Free</span><span>No account</span><span>Works the first day</span><span>On-device camera check</span>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phoneScreen">
+          <div class="phone-label" id="phoneLabel">Sounding now</div>
+          <div class="phone-time" id="phoneTime">00:00</div>
+          <div class="phone-status" id="phoneStatus">It will not stop on its own</div>
+          <div class="drop-visual" aria-hidden="true"><div class="drop-core"></div></div>
+          <div class="phone-hint" id="phoneHint">Front camera waits for a few real seconds of drinking</div>
+          <div class="phone-count">Gulps today <b id="phoneCount">4</b></div>
+          <div class="flash" id="phoneFlash"></div>
+        </div>
+      </div>
+      <div class="phone-controls">
+        <button type="button" class="btn-primary" id="sipBtn">Take a sip</button>
+        <button type="button" class="btn-ghost" id="soundBtn" aria-pressed="false">Sound off</button>
+      </div>
+    </div>
   </div>
 </header>
 
-<main>
-  <section class="hero" id="how">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><i></i>On-device front camera verification</div>
-        <h1>You’ve been meaning to drink more water. <span class="soft">For years.</span></h1>
-        <p class="intro">GulpLock is a drink-water alarm for Android. A soft water-drop sound keeps going until your front camera sees you drink for a few seconds.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero">Get GulpLock free</a>
-          <a class="btn ghost" href="#screens">See app screens</a>
-        </div>
-        <div class="trust-strip">
-          <span>No account</span>
-          <span>Nothing uploaded</span>
-          <span>Not a lockout</span>
-        </div>
-
-        <div class="story-strip">
-          <div class="story-step"><b>01 · Scheduled</b><p>Quiet countdown between your set hours.</p></div>
-          <div class="story-step"><b>02 · Sounding</b><p>A drip you can’t casually swipe away.</p></div>
-          <div class="story-step"><b>03 · Verifying</b><p>Bottle to mouth for ~3 seconds.</p></div>
-          <div class="story-step"><b>04 · Quiet again</b><p>Stops and increments your count.</p></div>
-        </div>
+<section id="clarify">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Let’s be precise</span>
+      <h2>It starts with a drop. It ends with a drink.</h2>
+    </div>
+    <div class="clarify-grid">
+      <div class="clarify-card no">
+        <span class="tag">Not this</span>
+        <h3>Not a lockout</h3>
+        <p>Your phone stays usable. No blocked messages, no blocked apps, and you can leave the screen any time with Home or Back. If your phone is locked when the sound starts, the verification screen may appear full screen.</p>
       </div>
-
-      <div class="phone-wrap" aria-label="Interactive demo of one check">
-        <div class="phone">
-          <div class="screen playing" id="screen">
-            <div class="s-label" id="sLabel">Sounding now</div>
-            <div class="s-time" id="sTime">00:00</div>
-            <div class="s-sub" id="sSub">It will not stop on its own</div>
-            <div class="well" aria-hidden="true">
-              <span class="rip"></span><span class="rip"></span><span class="rip"></span>
-              <svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="62"/></svg>
-              <div class="core"></div>
-            </div>
-            <div class="s-hint" id="sHint">Hold your bottle to your mouth</div>
-            <div class="s-count">Gulps today <b id="sCount">4</b></div>
-            <div class="flash" id="flash"></div>
-          </div>
-        </div>
-        <div class="controls">
-          <button class="btn" type="button" id="sip">Take a sip</button>
-          <button class="sound" type="button" id="soundBtn" aria-pressed="false">Sound off</button>
-        </div>
-        <p class="demo-note">Interactive demo of one check.</p>
-        <p id="live" aria-live="polite" style="position:absolute;left:-9999px;">Sounding now.</p>
+      <div class="clarify-card yes">
+        <span class="tag">Actually this</span>
+        <h3>A drip that stays</h3>
+        <p>One small water-drop sound repeats, gently, until your front camera confirms a few real seconds of drinking. Then it’s gone — quiet again, until the next one.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="screens">
-    <div class="wrap">
+<section>
+  <div class="wrap reveal">
+    <div class="first-open">
       <div class="sec-head">
-        <div>
-          <h2>Set it once. Drink when it asks.</h2>
-        </div>
-        <p>Pick your hours and interval. Frames stay on your device—no cloud upload, no account wall.</p>
+        <span class="sec-eyebrow">First open</span>
+        <h2>What you’ll see<br>the first time</h2>
+        <p>This is the welcome screen you see once, the first time you open the app.</p>
       </div>
-      <div class="fan">
-        <figure class="shot">
-          <img src="images/first-open-1080.webp" srcset="images/first-open.webp 540w, images/first-open-1080.webp 1080w, images/first-open-1440.webp 1440w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 280px" alt="GulpLock welcome screen shown the first time the app opens" width="540" height="960" decoding="async">
-          <figcaption><b>First open</b>Starts in seconds</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="images/scheduled-1080.webp" srcset="images/scheduled.webp 540w, images/scheduled-1080.webp 1080w, images/scheduled-1440.webp 1440w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 280px" alt="GulpLock setup: start time, end time and time between sounds" width="540" height="960" loading="lazy" decoding="async">
-          <figcaption><b>Schedule</b>Hours &amp; interval</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="images/sounding-1080.webp" srcset="images/sounding.webp 540w, images/sounding-1080.webp 1080w, images/sounding-1440.webp 1440w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 280px" alt="GulpLock alarm screen saying Time to drink, with a Verify button" width="540" height="960" loading="lazy" decoding="async">
-          <figcaption><b>Sounding</b>Verify to stop</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="images/verifying-1080.webp" srcset="images/verifying.webp 540w, images/verifying-1080.webp 1080w, images/verifying-1440.webp 1440w" sizes="(max-width: 640px) 90vw, (max-width: 960px) 45vw, 280px" alt="GulpLock verification screen during a drinking check" width="540" height="960" loading="lazy" decoding="async">
-          <figcaption><b>Verifying</b>Local camera check</figcaption>
-        </figure>
+      <div class="img-card center">
+        <img src="images/first-open.webp" alt="GulpLock welcome screen shown the first time the app opens" width="540" height="960" loading="lazy" decoding="async">
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="pricing">
-    <div class="wrap bento">
-      <div class="tile w2">
-        <h3>Not a lockout.</h3>
-        <p>Messages and apps keep working. Home or Back always gets you out. And when no sound is playing, you can cancel the schedule.</p>
-      </div>
-      <div class="tile w2">
-        <p class="big-quote">“You are right. It can be faked. So can a gym membership, a meal plan, and a journal. GulpLock is for people who are done faking it for themselves.”</p>
-        <p class="who">Our reply under every review that says this can be gamed.</p>
-      </div>
+<section>
+  <div class="wrap reveal">
+    <div class="honesty">
+      <p>You can fake this.</p>
+      <p>Open your mouth with the bottle nearby. Hold it for a few seconds. The sound stops.</p>
+      <p class="win">You win.</p>
+      <p>But… why would you?</p>
+      <p>You came here because you want to drink more water. GulpLock isn’t here to police you or prove anything to anyone.</p>
+      <p>It doesn’t know whether you actually drank.</p>
+      <p><strong>Only you do.</strong></p>
+      <p>That’s the whole point.</p>
+    </div>
+  </div>
+</section>
 
-      <div class="tile green w2">
-        <p>Free does the actual job.</p>
-        <div class="price-big">$0</div>
+<section id="how">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-eyebrow">The actual state machine</span>
+      <h2>Four states. Nothing hidden.</h2>
+      <p>Not a marketing funnel. This is literally the loop the app runs, every interval, all day.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="num">STATE 01</div>
+        <h4>Scheduled</h4>
+        <p>Silent. Counting down to your next check inside the hours you set.</p>
+      </div>
+      <div class="flow-step">
+        <div class="num">STATE 02</div>
+        <h4>Sounding</h4>
+        <p>Timer hits zero. A soft water-drop starts repeating. It won’t stop on its own.</p>
+      </div>
+      <div class="flow-step">
+        <div class="num">STATE 03</div>
+        <h4>Verifying</h4>
+        <p>Front camera opens. It’s watching for one thing: a few real seconds of a drink.</p>
+      </div>
+      <div class="flow-step">
+        <div class="num">STATE 04</div>
+        <h4>Silent again</h4>
+        <p>Confirmed. Green flash. Count goes up. Next state scheduled.</p>
+      </div>
+    </div>
+
+    <div class="shots-grid">
+      <figure class="shot">
+        <img src="images/scheduled.webp" alt="GulpLock guide helping you set your start time, end time and time between sounds" width="540" height="960" loading="lazy" decoding="async">
+        <figcaption class="ph-tag">① Scheduled</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/sounding.webp" alt="GulpLock alarm screen saying Time to drink with a Verify button" width="540" height="960" loading="lazy" decoding="async">
+        <figcaption class="ph-tag">② Sounding</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/verifying.webp" alt="Photo saved on the phone after a drinking check" width="540" height="960" loading="lazy" decoding="async">
+        <figcaption class="ph-tag">③ Verifying</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap reveal">
+    <div class="sec-head" style="text-align:center;margin:0 auto 36px;">
+      <span class="sec-eyebrow">Why it exists</span>
+      <h2>Nothing extra.<br>Just something that doesn’t let “later” win.</h2>
+    </div>
+
+    <div class="cap-stack">
+      <p class="cap-line">You already know what a quiet notification gets you.</p>
+      <p class="cap-line"><strong>Dismissed. Forgotten. Another glass you meant to drink.</strong></p>
+      <p class="cap-line">This isn’t about discipline. It’s about the version of you who set the schedule — and the version who has to keep it.</p>
+    </div>
+
+    <p class="payoff"><strong>GulpLock sides with the first one.</strong></p>
+
+    <ul class="no-list">
+      <li>No special bottle</li>
+      <li>No endless tapping</li>
+      <li>No complicated tracking</li>
+      <li>No reminder that disappears with a tap</li>
+    </ul>
+
+    <p class="close-line">Set it once. Drink when it asks. Get on with your day.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Pricing</span>
+      <h2>Free does the actual job.<br>Pro keeps more of your days.</h2>
+      <p>Set a start time, an end time, and how often. It repeats every day until you change it.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="sub">No trial · no card</div>
+        <div class="amount">$0</div>
+        <div class="permo">Forever free</div>
         <ul>
-          <li>Your schedule, every day</li>
-          <li>The sound and the camera check</li>
-          <li>Home screen widget</li>
-          <li>2 postpones a day (3 tap reveal, 35 min)</li>
-          <li>Photo gallery of recent days</li>
+          <li><span class="mark">✓</span> Set hours &amp; interval once — repeats daily</li>
+          <li><span class="mark">✓</span> Camera check that stops the sound</li>
+          <li><span class="mark">✓</span> Home screen widget</li>
+          <li><span class="mark">✓</span> 2 postpones per day</li>
+          <li><span class="mark">✓</span> Photo gallery of your recent days</li>
         </ul>
       </div>
 
-      <div class="tile w2">
-        <h3>Pro keeps more of your days.</h3>
-        <div class="prices">
-          <span><b>$19.99</b>a year</span>
-          <span><b>$3.99</b>a month</span>
-          <span><b>$14.99</b>once, early access</span>
-        </div>
+      <div class="price-card featured">
+        <div class="tag">Best value</div>
+        <h3>Pro — Yearly</h3>
+        <div class="sub">Billed once a year</div>
+        <div class="strike">$47.88/yr if monthly</div>
+        <div class="amount">$19.99 <span class="unit">/year</span></div>
+        <div class="save">Save 58%</div>
+        <div class="permo">≈ $1.67/month</div>
         <ul>
-          <li>Your full photo gallery</li>
-          <li>Daily photo cards you keep</li>
-          <li>Skip a whole day</li>
+          <li><span class="mark">✓</span> Everything in Free</li>
+          <li><span class="mark">✓</span> Full photo gallery — every saved gulp</li>
+          <li><span class="mark">✓</span> Daily photo cards you keep</li>
+          <li><span class="mark">✓</span> Skip an entire day when you need to</li>
         </ul>
-        <p class="fine">Prices in USD. Google Play shows your local price.</p>
       </div>
-    </div>
-  </section>
 
-  <section class="sec" id="faq">
-    <div class="wrap faq-grid">
-      <h2>Asked. Answered straight.</h2>
-      <div class="faq">
-        <details><summary>Can I cancel it once the sound starts?</summary><p>No. Once the sound is playing there is no cancel button, on Free or Pro. You drink, the camera confirms, it stops—apart from Postpone.</p></details>
-        <details><summary>How long does verification take?</summary><p>Hold your bottle or glass to your mouth so the front camera sees the drinking position. Verification runs for about 3 seconds, then closes the camera and stops the sound.</p></details>
-        <details><summary>What’s a postpone, exactly?</summary><p>Once the sound is playing, tap the screen 3 times to reveal Postpone (+35 minutes). Free includes 2 postpones per day.</p></details>
-        <details><summary>Does the camera upload anything?</summary><p>No. Frames are processed locally on your phone; nothing is uploaded to the cloud.</p></details>
-        <details><summary>Why didn’t the sound play on time?</summary><p>Some phones stop apps in the background to save battery. Allow GulpLock notifications and alarms, and disable battery optimization for GulpLock.</p></details>
+      <div class="price-card">
+        <div class="tag">Early access</div>
+        <h3>Pro — Lifetime</h3>
+        <div class="sub">Pay once, own it</div>
+        <div class="strike">$39.99</div>
+        <div class="amount">$14.99</div>
+        <div class="save">Save 62%</div>
+        <div class="permo">One payment · no renewals</div>
+        <ul>
+          <li><span class="mark">✓</span> Everything in Free</li>
+          <li><span class="mark">✓</span> Full photo gallery — every saved gulp</li>
+          <li><span class="mark">✓</span> Daily photo cards you keep</li>
+          <li><span class="mark">✓</span> Skip an entire day when you need to</li>
+        </ul>
       </div>
     </div>
-  </section>
 
-  <section class="end">
-    <div class="wrap">
-      <div class="end-box">
-        <div>
-          <h2>Only you know if it was real.</h2>
-          <p>That’s not a flaw. That’s the whole design.</p>
-        </div>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter">Set your first check</a>
+    <p class="price-monthly-note">Prefer monthly? <span>$3.99/mo</span></p>
+    <p class="price-local">Prices in USD. Google Play shows the price in your local currency.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-eyebrow">FAQ</span>
+      <h2>Frequently asked.<br>Answered straight.</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item open">
+        <button type="button" class="faq-q" aria-expanded="true">Can I cancel it once the sound starts?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>No. Once the sound is playing there is no cancel button, on Free or Pro. You drink, the camera confirms, it stops. That’s the way out, apart from Postpone. Before the sound starts you can still change your schedule, and when no sound is playing you can tap Cancel on the home screen to stop the whole schedule.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How long does verification take?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Hold your bottle or glass to your mouth so the front camera can see the drinking position. The screen then shows Verifying and runs the check for about 3 seconds. When it works you see Verified, the camera closes and the sound stops.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Why isn’t verification starting?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Make sure your mouth and your bottle or glass are visible to the front camera. Move until GulpLock sees the drinking position. The timed check starts only after that.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What if I miss a sound?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>A missed check becomes overdue. GulpLock won’t start another sound until you verify a drink. Open the app and verify. After that, your next sound follows the time you chose.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What’s a postpone, exactly?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Once the sound is playing, tap the screen 3 times to reveal the Postpone button. It delays the next check by 35 minutes. Use it when you’re in a meeting, driving, or need a few more minutes. Free includes 2 postpones per day. It only appears on the verification screen after the sound has started.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Does the camera upload anything?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>No. Verification runs on your phone. Frames are processed locally, and nothing is uploaded to the cloud. Photos are saved only on your device. Everyone gets a photo gallery, and Pro keeps a longer history.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Do I need an account?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>No. There’s no account and no sign-up. Install it, set your times, and it works the first day.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Is GulpLock free?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Yes. Free covers the whole job: your schedule, the sound, the camera check, the home screen widget, a photo gallery of your recent days and 2 postpones a day. Pro is optional and adds older photos and skipping a full day.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Can I skip a whole day?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>On Free, no. The schedule runs every day once you’ve set it. Pro lets you skip one full day when you genuinely need to, without turning the whole app off.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Can it be faked?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Yes. So can every habit app ever made. Faking it only costs you the thing you downloaded this to fix. We’d rather tell you that upfront than pretend otherwise.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Is this a hydration tracker?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>No. We don’t measure millilitres and we’re not a streak app. There’s one job here: make it slightly harder to skip drinking than to just drink.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Why didn’t the sound play on time?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div>Some phones stop apps in the background to save battery. In your phone’s settings, allow GulpLock notifications and alarms, and turn off battery saving for GulpLock. Then check the next sound time on the home screen.</div></div>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="sec-head" style="text-align:center;margin:0 auto 32px;">
+      <span class="sec-eyebrow">One last thing</span>
+      <h2>We say this first. Every time.</h2>
+    </div>
+    <div class="response">
+      <p>“You are right. It can be faked. So can a gym membership, a meal plan, and a journal. GulpLock is for people who are done faking it for themselves. If that is you, we will be here.”</p>
+      <div class="who">— posted under every review that says this can be gamed</div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 GulpLock</span>
-    <nav aria-label="Legal and support">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:support.gulplock@gmail.com">Support</a>
-    </nav>
+    <div class="final-cta">
+      <h2>Only you know if it was real.</h2>
+      <p>That’s not a flaw. That’s the whole design.</p>
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter">Set your first check</a>
+    </div>
+    <div class="foot-bottom">
+      <div class="brand">
+        <img class="brand-logo" src="images/app_icon_512.png" alt="GulpLock logo" width="22" height="22" style="width:22px;height:22px;border-radius:6px;">
+        <span style="font-size:14px;">GulpLock</span>
+      </div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:support.gulplock@gmail.com">Support</a>
+      </div>
+      <div>© 2026 GulpLock</div>
+    </div>
   </div>
 </footer>
 
-<div class="m-cta" id="mCta">
-  <strong>GulpLock</strong>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsticky">Get it free</a>
+<div class="m-cta" id="mCta" aria-hidden="true">
+  <div class="m-brand">
+    <img class="brand-logo" src="images/app_icon_512.png" alt="" width="28" height="28">
+    <div>GulpLock<small>Free on Android</small></div>
+  </div>
+  <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.gulplock&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsticky" tabindex="-1">Get it free</a>
 </div>
 
 <script>
-  const $ = id => document.getElementById(id);
-  const screen = $('screen'), sip = $('sip'), soundBtn = $('soundBtn');
-  const VERIFY_MS = 3000, NEXT_CHECK_S = 90 * 60;
-  let state = 'sounding', tick = null, verifyTimer = null, secs = 0, count = 4, soundOn = false, ctx = null, dripTimer = null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (prefersReduced) {
+    reveals.forEach(el => el.classList.add('visible'));
+  } else {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => obs.observe(el));
+  }
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  const mCta = document.getElementById('mCta');
+  const hero = document.querySelector('.hero');
+  if (mCta && hero) {
+    new IntersectionObserver(([e]) => {
+      const show = !e.isIntersecting;
+      mCta.classList.toggle('show', show);
+      mCta.setAttribute('aria-hidden', String(!show));
+      mCta.querySelector('a').tabIndex = show ? 0 : -1;
+    }, { threshold: 0 }).observe(hero);
+  }
+
+  // Interactive hero phone demo
+  const phoneScreen = document.getElementById('phoneScreen');
+  const phoneTime = document.getElementById('phoneTime');
+  const sipBtn = document.getElementById('sipBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  let demoState = 'sounding', secs = 0, count = 4, soundOn = false, ctx = null, tickTimer = null, dripTimer = null, verifyTimer = null;
   const pad = n => String(n).padStart(2, '0');
 
-  function set(label, time, sub, hint) {
-    $('sLabel').textContent = label;
-    $('sTime').textContent = time;
-    $('sSub').textContent = sub;
-    $('sHint').textContent = hint;
-    $('live').textContent = label + '.';
-  }
   function drop() {
-    if (!ctx) return;
+    if (!ctx || !soundOn) return;
     if (ctx.state === 'suspended') ctx.resume();
     const t = ctx.currentTime + 0.02, o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine';
     o.frequency.setValueAtTime(1300, t);
     o.frequency.exponentialRampToValueAtTime(420, t + 0.12);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.28, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
     o.connect(g).connect(ctx.destination);
-    o.start(t); o.stop(t + 0.3);
+    o.start(t); o.stop(t + 0.28);
   }
-  function dripping(on) {
+  function setDrip(on) {
     clearInterval(dripTimer);
-    if (on && soundOn) { drop(); dripTimer = setInterval(drop, 1400); }
+    if (on && soundOn && !prefersReduced) { drop(); dripTimer = setInterval(drop, 1400); }
   }
-  function sounding() {
+  function startSounding() {
+    clearTimeout(verifyTimer); clearInterval(tickTimer);
+    demoState = 'sounding'; secs = 0;
+    phoneScreen.classList.remove('done');
+    document.getElementById('phoneLabel').textContent = 'Sounding now';
+    document.getElementById('phoneStatus').textContent = 'It will not stop on its own';
+    document.getElementById('phoneHint').textContent = 'Front camera waits for a few real seconds of drinking';
+    phoneTime.textContent = '00:00';
+    sipBtn.disabled = false; sipBtn.textContent = 'Take a sip';
+    if (!prefersReduced) {
+      tickTimer = setInterval(() => { secs++; phoneTime.textContent = pad(Math.floor(secs / 60)) + ':' + pad(secs % 60); }, 1000);
+    }
+    setDrip(true);
+  }
+  function startVerifying() {
+    demoState = 'verifying';
+    document.getElementById('phoneLabel').textContent = 'Verifying';
+    document.getElementById('phoneStatus').textContent = 'Keep the bottle at your mouth';
+    document.getElementById('phoneHint').textContent = 'Checking for ~3 seconds…';
+    sipBtn.disabled = true; sipBtn.textContent = 'Verifying…';
     clearTimeout(verifyTimer);
-    clearInterval(tick);
-    state = 'sounding'; secs = 0; screen.className = 'screen playing';
-    set('Sounding now', '00:00', 'It will not stop on its own', 'Hold your bottle to your mouth');
-    sip.disabled = false; sip.textContent = 'Take a sip';
-    tick = setInterval(() => { secs++; $('sTime').textContent = pad(Math.floor(secs / 60)) + ':' + pad(secs % 60); }, 1000);
-    dripping(true);
+    verifyTimer = setTimeout(() => {
+      demoState = 'done'; clearInterval(tickTimer); setDrip(false);
+      count++; document.getElementById('phoneCount').textContent = count;
+      phoneScreen.classList.add('done');
+      const f = document.getElementById('phoneFlash');
+      f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+      document.getElementById('phoneLabel').textContent = 'Quiet again';
+      document.getElementById('phoneStatus').textContent = 'Verified locally';
+      document.getElementById('phoneHint').textContent = 'Sound stopped. Next check scheduled.';
+      phoneTime.textContent = '1:30:00';
+      sipBtn.disabled = false; sipBtn.textContent = 'Test again';
+    }, 3000);
   }
-  function verifying() {
-    state = 'verifying'; screen.className = 'screen playing verifying';
-    set('Verifying', $('sTime').textContent, 'Keep the bottle at your mouth', 'A few seconds of drinking');
-    sip.disabled = true; sip.textContent = 'Hold it…';
-    clearTimeout(verifyTimer);
-    verifyTimer = setTimeout(quiet, VERIFY_MS);
-  }
-  function quiet() {
-    state = 'quiet'; clearInterval(tick); dripping(false);
-    count++; $('sCount').textContent = count;
-    screen.className = 'screen done';
-    const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
-    let left = NEXT_CHECK_S;
-    const renderCountdown = () => {
-      $('sTime').textContent = Math.floor(left / 3600) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
-    };
-    set('Quiet again', '', 'Until the next check', 'The sound stopped. Your count went up.');
-    renderCountdown();
-    tick = setInterval(() => { left = Math.max(0, left - 1); renderCountdown(); }, 1000);
-    sip.disabled = false; sip.textContent = 'Play it again';
-  }
-  sip.addEventListener('click', () => { state === 'sounding' ? verifying() : state === 'quiet' && sounding(); });
-  soundBtn.addEventListener('click', () => {
+  sipBtn?.addEventListener('click', () => demoState === 'sounding' ? startVerifying() : demoState === 'done' && startSounding());
+  soundBtn?.addEventListener('click', () => {
     soundOn = !soundOn;
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
     if (soundOn) {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume(); }
     }
-    dripping(soundOn && state !== 'quiet');
+    setDrip(soundOn && demoState !== 'done');
   });
-  sounding();
+  startSounding();
 </script>
 </body>
 </html>
